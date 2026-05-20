@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Programs — Arun Kumar Foundation</title>
+<meta name="description" content="AKF programs: Social Internship, Internships & Jobs, Education to All, Healthcare Sector.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero{padding:160px 0 80px;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,153,51,.15),transparent 65%)}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;background:linear-gradient(135deg,#F8F9FA,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.page-hero p{color:#8a9bbf;max-width:560px;margin:0 auto;font-size:1.05rem}
+.prog-section{padding:80px 0}
+.prog-feature{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px;padding-bottom:80px;border-bottom:1px solid rgba(255,255,255,.07)}
+.prog-feature:last-child{border-bottom:none;margin-bottom:0}
+.prog-feature.reverse .prog-text{order:2}.prog-feature.reverse .prog-visual{order:1}
+.prog-visual{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:48px 40px;text-align:center}
+.prog-visual .big-icon{font-size:5rem;margin-bottom:20px}
+.prog-visual h2{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#F8F9FA;margin-bottom:8px}
+.prog-visual .sub{color:#FF9933;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.prog-text h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:16px;background:linear-gradient(135deg,#F8F9FA,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.prog-text p{color:#8a9bbf;line-height:1.9;margin-bottom:20px;font-size:.93rem}
+.feature-list{list-style:none;margin-bottom:28px}
+.feature-list li{color:#8a9bbf;font-size:.88rem;padding:8px 0 8px 22px;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
+.feature-list li::before{content:'→';position:absolute;left:0;color:#FF9933}
+@media(max-width:768px){.prog-feature,.prog-feature.reverse{grid-template-columns:1fr}.prog-feature.reverse .prog-text{order:0}.prog-feature.reverse .prog-visual{order:0}}
+</style>
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <img src="WhatsApp Image 2026-04-18 at 8.07.49 PM.jpeg" alt="AKF Logo" class="logo-img">
+      <div class="logo-text"><span class="logo-name">Arun Kumar Foundation</span><span class="logo-tagline">Serving the Roots</span></div>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="programs.html" style="color:var(--saffron)">Programs</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="nav-login-btn">Member Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">What We Do</span>
+    <h1>Our Programs</h1>
+    <p>Four pillars of change — each designed to create lasting impact in education, employment, and health.</p>
+  </div>
+</section>
+
+<div class="container prog-section">
+
+  <div class="prog-feature" data-animate>
+    <div class="prog-visual">
+      <div class="big-icon">🎓</div>
+      <h2>Social Internship</h2>
+      <div class="sub">Open for All Students</div>
+    </div>
+    <div class="prog-text">
+      <h3>Serve Society, Grow as a Changemaker</h3>
+      <p>Our Social Internship program gives students a chance to step beyond classrooms and serve real communities. It is fully remote, meaningful, and recognized for school and college submissions.</p>
+      <ul class="feature-list">
+        <li>Fully Remote — work from anywhere in India</li>
+        <li>Valid for school & college portfolio submissions</li>
+        <li>Certificate from AKF on completion</li>
+        <li>Real community projects, not busywork</li>
+        <li>Mentorship from AKF leadership</li>
+      </ul>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJS1zNIa595laraEC9xQ2HAqUWR-LGnu3B1Esk04SaXWZsOA/viewform" class="btn btn-primary" target="_blank">Apply Now →</a>
+    </div>
+  </div>
+
+  <div class="prog-feature reverse" data-animate>
+    <div class="prog-text">
+      <h3>Career Opportunities for Youth</h3>
+      <p>AKF's Internships & Jobs initiative connects ambitious youth with career-building placements in corporate and private companies. We bridge the gap between talent and opportunity.</p>
+      <ul class="feature-list">
+        <li>Remote and On-Site placements available</li>
+        <li>Open to students and professionals</li>
+        <li>Corporate, private, and NGO sectors</li>
+        <li>Skill matching and placement support</li>
+        <li>Ongoing mentorship post-placement</li>
+      </ul>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScESDY0VqusAuBcgv8ATRYkBqw8WE0lwUwqTavPbeBpP7fZZg/viewform" class="btn btn-primary" target="_blank">Apply Now →</a>
+    </div>
+    <div class="prog-visual">
+      <div class="big-icon">💼</div>
+      <h2>Internships & Jobs</h2>
+      <div class="sub">Students & Professionals</div>
+    </div>
+  </div>
+
+  <div class="prog-feature" data-animate>
+    <div class="prog-visual">
+      <div class="big-icon">📚</div>
+      <h2>Education to All</h2>
+      <div class="sub">For Every Child, Everywhere</div>
+    </div>
+    <div class="prog-text">
+      <h3>Quality Education Knows No Boundary</h3>
+      <p>We believe every child deserves quality education regardless of where they are born. Our Education to All program brings sustainable, skills-based learning to underserved communities.</p>
+      <ul class="feature-list">
+        <li>Coding, Graphic Design & Structural Studies</li>
+        <li>Slum & rural area outreach (Shiksha Samarth)</li>
+        <li>Educational kit distribution</li>
+        <li>Multiple learning tracks for different needs</li>
+        <li>Students only — focused on youth development</li>
+      </ul>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdKHb1gQpQ9G1-UizttnuQWCa3YnnpZ_87Grk6cy_KHMLV4TA/viewform" class="btn btn-primary" target="_blank">Apply Now →</a>
+    </div>
+  </div>
+
+  <div class="prog-feature reverse" data-animate>
+    <div class="prog-text">
+      <h3>Healthcare Accessible to All</h3>
+      <p>Good health is a right, not a privilege. AKF's Healthcare sector runs camps, awareness drives, and support services to bring basic healthcare to underserved communities.</p>
+      <ul class="feature-list">
+        <li>Minor health check-up camps in rural areas</li>
+        <li>Cancer awareness drives & early detection</li>
+        <li>Fit India Movement — obesity & wellness</li>
+        <li>Community health education programs</li>
+        <li>Partnerships with medical professionals</li>
+      </ul>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfkI6JcrXcaOw6uQcw2Lz4mtXgSpU5lHauRtNaVKUIMur8fw/viewform" class="btn btn-primary" target="_blank">Participate →</a>
+    </div>
+    <div class="prog-visual">
+      <div class="big-icon">🏥</div>
+      <h2>Healthcare Sector</h2>
+      <div class="sub">Camps · Awareness · Support</div>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:#080f1e;padding:40px 0 24px;border-top:1px solid rgba(255,255,255,.08)">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+    <p style="color:#8a9bbf;font-size:.8rem">&copy; 2025 Arun Kumar Foundation. All rights reserved.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/" style="color:#8a9bbf;font-size:.82rem;text-decoration:none">Home</a>
+      <a href="/about" style="color:#8a9bbf;font-size:.82rem;text-decoration:none">About</a>
+      <a href="/contact" style="color:#8a9bbf;font-size:.82rem;text-decoration:none">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

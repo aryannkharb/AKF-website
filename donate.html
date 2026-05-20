@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Donate & Impact — Arun Kumar Foundation</title>
+<meta name="description" content="Support AKF — see our real-time fund progress and help us empower more communities across India.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero{padding:160px 0 80px;text-align:center;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,153,51,.15),transparent 65%)}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;background:linear-gradient(135deg,#F8F9FA,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.page-hero p{color:#8a9bbf;max-width:560px;margin:0 auto;font-size:1.05rem}
+.fund-hero{text-align:center;padding:60px 0;background:rgba(255,255,255,.03);border-radius:24px;border:1px solid rgba(255,255,255,.08);margin:0 0 60px}
+.fund-label{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:#8a9bbf;margin-bottom:16px}
+.fund-amount{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;color:#FF9933;line-height:1;margin-bottom:12px;transition:all .5s}
+.fund-sub{color:#8a9bbf;font-size:.88rem}
+.fund-bar-wrap{max-width:500px;margin:24px auto 0;background:rgba(255,255,255,.07);border-radius:50px;height:10px;overflow:hidden}
+.fund-bar{height:100%;background:linear-gradient(90deg,#FF9933,#D4AF37);border-radius:50px;transition:width 1.5s ease;width:0}
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:60px}
+.impact-card{text-align:center;padding:36px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.impact-number{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:#FF9933;display:block}
+.impact-label{color:#8a9bbf;font-size:.85rem;margin-top:8px}
+.donate-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-bottom:80px}
+.donate-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:32px;transition:transform .3s,box-shadow .3s}
+.donate-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(255,153,51,.12)}
+.donate-icon{font-size:2rem;margin-bottom:14px}
+.donate-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:10px;color:#F8F9FA}
+.donate-card p{color:#8a9bbf;font-size:.88rem;line-height:1.7;margin-bottom:20px}
+</style>
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <img src="WhatsApp Image 2026-04-18 at 8.07.49 PM.jpeg" alt="AKF Logo" class="logo-img">
+      <div class="logo-text"><span class="logo-name">Arun Kumar Foundation</span><span class="logo-tagline">Serving the Roots</span></div>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="programs.html">Programs</a></li>
+      <li><a href="donate.html" style="color:var(--saffron)">Donate</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="nav-login-btn">Member Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">Make a Difference</span>
+    <h1>Impact & Donate</h1>
+    <p>Every rupee contributes to education, healthcare, and empowerment across India's communities.</p>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- Live Fund Counter -->
+  <div class="fund-hero" data-animate>
+    <div class="fund-label">Total Funds Raised — Live Counter</div>
+    <div class="fund-amount" id="fund-display">₹0</div>
+    <div class="fund-sub">Updated by AKF Board · Growing with your support</div>
+    <div class="fund-bar-wrap"><div class="fund-bar" id="fund-bar"></div></div>
+  </div>
+
+  <!-- Impact Numbers -->
+  <div class="section-header">
+    <span class="section-tag">Our Impact</span>
+    <h2>Real Numbers, Real Change</h2>
+    <p>Every statistic represents lives touched and communities empowered across India.</p>
+  </div>
+  <div class="impact-grid" style="margin-bottom:80px">
+    <div class="impact-card" data-animate><span class="impact-number counter" data-target="1000" data-suffix="+">0</span><span class="impact-label">Lives Impacted</span></div>
+    <div class="impact-card" data-animate><span class="impact-number counter" data-target="4" data-suffix="">0</span><span class="impact-label">Active Programs</span></div>
+    <div class="impact-card" data-animate><span class="impact-number counter" data-target="10" data-suffix="+">0</span><span class="impact-label">Districts Reached</span></div>
+    <div class="impact-card" data-animate><span class="impact-number counter" data-target="50" data-suffix="+">0</span><span class="impact-label">Volunteers Active</span></div>
+  </div>
+
+  <!-- Ways to Donate -->
+  <div class="section-header">
+    <span class="section-tag">Get Involved</span>
+    <h2>Ways to Support Us</h2>
+    <p>Every form of support — big or small — helps us reach more communities.</p>
+  </div>
+  <div class="donate-ways">
+    <div class="donate-card" data-animate>
+      <div class="donate-icon">💳</div>
+      <h3>One-Time Donation</h3>
+      <p>Make a direct contribution to fund our programs — from building libraries to running health camps in rural India.</p>
+      <a href="mailto:foundationtheak@gmail.com?subject=Donation Inquiry" class="btn btn-primary">Donate Now</a>
+    </div>
+    <div class="donate-card" data-animate>
+      <div class="donate-icon">🤝</div>
+      <h3>Partner With Us</h3>
+      <p>Organizations and CSR partners — join our network to amplify impact. We welcome long-term partnerships rooted in shared values.</p>
+      <a href="/contact" class="btn btn-outline">Become a Partner</a>
+    </div>
+    <div class="donate-card" data-animate>
+      <div class="donate-icon">🙌</div>
+      <h3>Volunteer</h3>
+      <p>Share your skills, time, and energy. Doctors, designers, educators, and activists — there's a place for you in this movement.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeN_4OyrigWTHiSMdElhy8q9wTp_X3YIPfbLQyTXG6LwEt5fQ/viewform" class="btn btn-outline" target="_blank">Join as Volunteer</a>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:#080f1e;padding:40px 0 24px;border-top:1px solid rgba(255,255,255,.08)">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+    <p style="color:#8a9bbf;font-size:.8rem">&copy; 2025 Arun Kumar Foundation. All rights reserved.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/" style="color:#8a9bbf;font-size:.82rem;text-decoration:none">Home</a>
+      <a href="/about" style="color:#8a9bbf;font-size:.82rem;text-decoration:none">About</a>
+      <a href="/contact" style="color:#8a9bbf;font-size:.82rem;text-decoration:none">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+// Load live fund from backend and animate
+async function loadFund() {
+  try {
+    const res  = await fetch('/api/fund');
+    const data = await res.json();
+    const target = data.amount;
+    const el = document.getElementById('fund-display');
+    let current = 0;
+    const step = Math.ceil(target / 80);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = '₹' + current.toLocaleString('en-IN');
+      if (current >= target) clearInterval(timer);
+    }, 25);
+    // animate bar (assume target out of 10L)
+    const pct = Math.min((target / 1000000) * 100, 100);
+    setTimeout(() => document.getElementById('fund-bar').style.width = pct + '%', 400);
+  } catch {
+    document.getElementById('fund-display').textContent = '₹—';
+  }
+}
+loadFund();
+</script>
+</body>
+</html>

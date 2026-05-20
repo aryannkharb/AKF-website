@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arun Kumar Foundation — Member Login</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B1426;--saffron:#FF9933;--gold:#D4AF37;--white:#F8F9FA;--muted:#8a9bbf;--glass:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.1)}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,153,51,.15),transparent 65%);pointer-events:none}
+.login-wrapper{width:100%;max-width:440px}
+.login-logo{text-align:center;margin-bottom:36px}
+.login-logo .logo-icon{width:72px;height:72px;border-radius:50%;overflow:hidden;margin:0 auto 14px;border:3px solid rgba(255,153,51,0.4);box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+.login-logo .logo-icon img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.login-logo h1{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--white),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.login-logo p{color:var(--muted);font-size:.82rem;margin-top:4px;letter-spacing:1px}
+.login-card{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(20px);border-radius:18px;padding:40px 36px}
+.login-card h2{font-size:1.1rem;font-weight:600;margin-bottom:28px;color:var(--white)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px;font-weight:500}
+.form-group input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--saffron)}
+/* CAPTCHA */
+.captcha-section{margin-bottom:20px}
+.captcha-label{font-size:.82rem;color:var(--muted);font-weight:500;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.refresh-btn{background:none;border:none;color:var(--saffron);cursor:pointer;font-size:.85rem;padding:0;transition:opacity .2s}
+.refresh-btn:hover{opacity:.7}
+.captcha-row{display:flex;align-items:center;gap:12px}
+
+/* Canvas wrapper — position:relative so the hidden decoy sits in DOM behind it */
+.canvas-wrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
+#captcha-canvas{display:block;border-radius:9px}
+
+/*
+  BOT-BAIT DECOY:
+  - Sits in DOM so bots that parse HTML/aria-labels read it as the CAPTCHA text
+  - Visually invisible: zero opacity, z-index behind canvas, no pointer-events
+  - Contains a DIFFERENT string from the real canvas answer
+*/
+.bot-bait{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:monospace;font-size:1rem;font-weight:700;letter-spacing:5px;
+  color:rgba(255,255,255,0);   /* fully transparent — human eyes see nothing */
+  user-select:none;pointer-events:none;
+  z-index:0;                   /* canvas (z-index:1) covers it */
+}
+#captcha-canvas{position:relative;z-index:1}
+
+/* Hidden honeypot INPUT — CSS hides it completely from humans */
+.hp-field{
+  position:absolute;left:-9999px;top:-9999px;
+  opacity:0;height:0;width:0;border:none;
+  pointer-events:none;
+}
+
+.captcha-input{flex:1;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:.95rem;letter-spacing:4px;text-transform:uppercase;outline:none;transition:border-color .2s}
+.captcha-input:focus{border-color:var(--saffron)}
+.captcha-hint{font-size:.73rem;color:var(--muted);margin-top:6px}
+.btn-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--saffron),#e67e00);color:#fff;border:none;border-radius:50px;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;margin-top:4px}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,153,51,.4)}
+.btn-login:disabled{opacity:.6;transform:none;cursor:not-allowed}
+.error-msg{background:rgba(220,53,69,.12);border:1px solid rgba(220,53,69,.3);border-radius:10px;padding:12px 16px;color:#ff6b7a;font-size:.85rem;margin-bottom:20px;display:none}
+.login-footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.8rem}
+.login-footer a{color:var(--saffron);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="login-logo">
+    <div class="logo-icon">
+      <img src="WhatsApp Image 2026-04-18 at 8.07.49 PM.jpeg" alt="AKF Logo">
+    </div>
+    <h1>Arun Kumar Foundation</h1>
+    <p>MEMBER PORTAL</p>
+  </div>
+
+  <div class="login-card">
+    <h2>Sign in to your account</h2>
+    <div class="error-msg" id="error-msg"></div>
+
+    <form id="login-form" onsubmit="handleLogin(event)" autocomplete="off">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+      </div>
+
+      <!-- Canvas CAPTCHA -->
+      <div class="captcha-section">
+        <div class="captcha-label">
+          <span>Security Verification</span>
+          <button type="button" class="refresh-btn" onclick="generateCaptcha()" title="New image">&#8635; New image</button>
+        </div>
+        <div class="captcha-row">
+          <div class="canvas-wrap">
+            <!--
+              HONEYPOT DECOY SPAN:
+              Bots that scrape DOM text / aria / textContent read this as the CAPTCHA.
+              It contains a WRONG answer. Invisible to real users.
+            -->
+            <span class="bot-bait" id="bot-bait" aria-label="captcha text" role="img"></span>
+            <canvas id="captcha-canvas" width="186" height="58"></canvas>
+          </div>
+          <input type="text" class="captcha-input" id="captcha-answer"
+                 placeholder="_ _ _ _ _" maxlength="5" required autocomplete="off"
+                 spellcheck="false">
+        </div>
+        <p class="captcha-hint">Type the 5 characters shown in the image (case-insensitive)</p>
+      </div>
+
+      <!--
+        HIDDEN HONEYPOT INPUT:
+        Normal users never see or touch this (it's off-screen via CSS).
+        Bots that auto-fill all inputs will populate it.
+        If it has any value on submit → it's a bot → silently reject.
+      -->
+      <input class="hp-field" type="text" id="hp-input" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
+
+      <button type="submit" class="btn-login" id="login-btn">Sign In</button>
+    </form>
+
+    <div class="login-footer">
+      <a href="index.html">&#8592; Back to Website</a><br><br>
+      Account access is by invitation only.<br>
+      Contact <a href="mailto:foundationtheak@gmail.com">foundationtheak@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Character pools ──────────────────────────────────────────────────────────
+// No 0/O/1/I/l to avoid ambiguity for real users
+const REAL_POOL  = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+// Decoy pool for bots — uses similar-looking but different chars
+const DECOY_POOL = 'abcdefghjkmnpqrstuvwxyz23456789';
+
+let realAnswer = '';
+
+function rnd(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function randStr(pool, len){
+  let s='';
+  for(let i=0;i<len;i++) s+=pool[rnd(0,pool.length-1)];
+  return s;
+}
+
+function generateCaptcha(){
+  const canvas = document.getElementById('captcha-canvas');
+  const ctx    = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // ── 1. Generate real answer (drawn on canvas) ────────────────────────────
+  realAnswer = randStr(REAL_POOL, 5);
+
+  // ── 2. Generate DECOY — different from real, injected into DOM for bots ──
+  let decoy;
+  do { decoy = randStr(DECOY_POOL, 5); }
+  while(decoy.toLowerCase() === realAnswer.toLowerCase());
+
+  // Bot reads this span → wrong answer → rejected
+  const bait = document.getElementById('bot-bait');
+  bait.textContent = decoy;
+  bait.setAttribute('aria-label', decoy); // also fools aria-scraping bots
+
+  // Reset user input & honeypot
+  document.getElementById('captcha-answer').value = '';
+  document.getElementById('hp-input').value = '';
+
+  // ── 3. Draw background ───────────────────────────────────────────────────
+  ctx.clearRect(0,0,W,H);
+  const bg = ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#111e35');
+  bg.addColorStop(1,'#0a1220');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,W,H);
+
+  // Noise dots
+  for(let i=0;i<100;i++){
+    ctx.beginPath();
+    ctx.arc(Math.random()*W, Math.random()*H, Math.random()*1.6+0.2, 0, Math.PI*2);
+    ctx.fillStyle=`rgba(${rnd(80,255)},${rnd(80,200)},${rnd(120,255)},${(Math.random()*0.3+0.08).toFixed(2)})`;
+    ctx.fill();
+  }
+
+  // Wavy interference lines (confuse OCR)
+  for(let i=0;i<6;i++){
+    ctx.beginPath();
+    ctx.moveTo(0, rnd(8,H-8));
+    let x=0;
+    while(x<=W){ x+=rnd(12,24); ctx.lineTo(x, rnd(4,H-4)); }
+    ctx.strokeStyle=`rgba(${rnd(100,255)},${rnd(80,180)},${rnd(100,255)},${(Math.random()*0.2+0.06).toFixed(2)})`;
+    ctx.lineWidth=Math.random()*1.8+0.3;
+    ctx.stroke();
+  }
+
+  // ── 4. Draw each character with distortion ───────────────────────────────
+  const charW  = W / realAnswer.length;
+  const fonts  = ['Arial Black','Georgia','Impact','Tahoma','Verdana','Courier New'];
+  const colors = ['#FF9933','#D4AF37','#F5F5F5','#ffcc66','#ffd27f','#e8e8e8'];
+
+  realAnswer.split('').forEach((ch, i) => {
+    ctx.save();
+    const cx = charW*i + charW/2 + rnd(-3,3);
+    const cy = H/2 + rnd(-5,5);
+    ctx.translate(cx, cy);
+    ctx.rotate((Math.random()-0.5)*0.6);          // ±17° rotation
+    ctx.scale(1+(Math.random()-0.5)*0.2, 1+(Math.random()-0.5)*0.25); // squish
+
+    const sz = rnd(21,28);
+    ctx.font = `900 ${sz}px "${fonts[i%fonts.length]}"`;
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor  = 'rgba(0,0,0,0.7)';
+    ctx.shadowBlur   = 4;
+    ctx.fillStyle    = colors[rnd(0,colors.length-1)];
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+  });
+
+  // Top-layer cross lines over text to break OCR patterns
+  for(let i=0;i<4;i++){
+    ctx.beginPath();
+    ctx.moveTo(rnd(0,W*0.4), rnd(0,H));
+    ctx.lineTo(rnd(W*0.6,W), rnd(0,H));
+    ctx.strokeStyle=`rgba(255,255,255,0.06)`;
+    ctx.lineWidth=rnd(1,3);
+    ctx.stroke();
+  }
+}
+
+// Generate on page load
+generateCaptcha();
+
+// ── Login handler ────────────────────────────────────────────────────────────
+async function handleLogin(e){
+  e.preventDefault();
+  const err = document.getElementById('error-msg');
+  err.style.display = 'none';
+
+  // Honeypot trap: real users never fill this hidden field
+  if(document.getElementById('hp-input').value !== ''){
+    // Bot detected — silently fail, don't reveal the mechanism
+    err.textContent = 'Security check failed. Please try again.';
+    err.style.display = 'block';
+    generateCaptcha();
+    return;
+  }
+
+  // CAPTCHA check (case-insensitive, strip spaces)
+  const userAns = document.getElementById('captcha-answer').value.trim().toUpperCase().replace(/\s/g,'');
+  if(userAns !== realAnswer){
+    err.textContent = 'Incorrect CAPTCHA. Please try again.';
+    err.style.display = 'block';
+    generateCaptcha();
+    return;
+  }
+
+  const btn = document.getElementById('login-btn');
+  btn.textContent = 'Signing in\u2026';
+  btn.disabled = true;
+
+  try{
+    const res  = await fetch('/login',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value
+      })
+    });
+    const data = await res.json();
+    if(data.success){
+      window.location.href = 'dashboard.html';
+    } else {
+      err.textContent = data.message || 'Invalid credentials.';
+      err.style.display = 'block';
+      generateCaptcha();
+      btn.textContent = 'Sign In';
+      btn.disabled = false;
+    }
+  } catch {
+    err.textContent = 'Cannot reach server. Make sure app.py is running.';
+    err.style.display = 'block';
+    btn.textContent = 'Sign In';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
